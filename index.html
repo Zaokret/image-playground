@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <label for="fileInput">Add Images</label>
+        <input type="file" id="fileInput" multiple accept="image/*">
+
+        <button popovertarget="mypopover">Controls</button>
+        <div id="mypopover" popover>
+            <p>move: drag+drop</p>
+            <p>duplicate: ctrl+drag+drop</p>
+            <p>resize: hover+zoom</p>
+            <p>rotate: ctrl+hover+zoom</p>
+            <p>stack: alt+hover+zoom</p>
+        </div>
+    </header>
+    <div id="canvas"></div>
+    <script src="script.js"></script>
+</body>
+</html>
