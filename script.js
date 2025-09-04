@@ -1,5 +1,8 @@
 const canvas = document.getElementById('canvas');
 const fileInput = document.getElementById('fileInput');
+const urlInput = document.getElementById('urlInput');
+const urlAdd = document.getElementById('urlAdd')
+const httpsRegex = /^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/[^\s]*)?$/i;
 
 let selectedElement = null;
 let offset = { x: 0, y: 0 };
@@ -27,6 +30,28 @@ fileInput.addEventListener('change', (e) => {
   Promise.all(promises).then(images => layoutImages(images));
   fileInput.value = '';
 });
+
+urlAdd.addEventListener('click', () => {
+if(!urlInput.value) return;
+
+  const urls = urlInput.value.split(';')
+    .map(txt => txt.trim())
+    .filter(txt => txt && httpsRegex.test(txt))
+
+  fetchImages(urls)
+
+  urlInput.value = ''
+})
+
+function fetchImages(urls = []) {
+  Promise.all(urls.map(url => fetch(url).then(res => res.blob()).then(blob =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+  })))).then(images => layoutImages(images))
+}
 
 function layoutImages(images) {
   const W = canvas.clientWidth;
